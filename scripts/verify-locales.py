@@ -24,8 +24,8 @@ for p in R.rglob('*.html'):
   with tempfile.NamedTemporaryFile(mode='w',suffix='.js') as f:
    f.write(n.string);f.flush();z=subprocess.run(['node','--check',f.name],capture_output=True,text=True);assert z.returncode==0,(p,z.stderr);js+=1
  count+=1
-root=ET.parse(R/'sitemap.xml').getroot();assert len(root)==92,len(root)
-print(f'Validated {count} pages, {js} inline scripts, 92 sitemap URLs, reciprocal switches, schema and local references.')
+root=ET.parse(R/'sitemap.xml').getroot();assert len(root)==96,len(root)
+print(f'Validated {count} pages, {js} inline scripts, {len(root)} sitemap URLs, reciprocal switches, schema and local references.')
 # Execute localized tools with a minimal DOM to check calculations and all result bands.
 for rel in ['tools/design-debt-calculator','tools/ai-agent-autonomy-matrix','tools/ai-ux-trust-checklist','tools/design-system-drift-checklist','ai-product-readiness-scorecard']:
  p=R/'uk'/(rel+'.html');s=BeautifulSoup(p.read_text(),'html.parser');script='\n'.join(n.string or '' for n in s.select('script:not([type])') if not n.get('src'))
